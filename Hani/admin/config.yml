@@ -9,7 +9,7 @@ backend:
 local_backend: true
 
 locale: vi
-media_folder: "assets/images"
+media_folder: "Hani/assets/images"
 public_folder: "assets/images"
 
 site_url: "/"
@@ -24,7 +24,7 @@ collections:
       # =======================================================================
       - name: "settings"
         label: "1. Cài đặt chung & Bật/Tắt Dịch vụ"
-        file: "content/settings.json"
+        file: "Hani/content/settings.json"
         fields:
           - label: "Hiển thị mục Dịch vụ / Bảng giá"
             name: "showServices"
@@ -53,7 +53,7 @@ collections:
           - label: "File CV (PDF)"
             name: "cvFile"
             widget: "file"
-            media_folder: "/assets/docs"
+            media_folder: "Hani/assets/docs"
             public_folder: "assets/docs"
             hint: "Tải lên file CV PDF mới để nút Tải CV trên web tự động cập nhật."
           - label: "Nhãn nút tải CV"
@@ -89,7 +89,7 @@ collections:
       # =======================================================================
       - name: "profile"
         label: "2. Hồ sơ, Kinh nghiệm & Kỹ năng"
-        file: "content/profile.json"
+        file: "Hani/content/profile.json"
         fields:
           - { label: "Ảnh đại diện (Avatar)", name: "avatar", widget: "image" }
           - { label: "Ảnh bìa", name: "coverImage", widget: "image", required: false }
@@ -171,7 +171,7 @@ collections:
       # =======================================================================
       - name: "projects"
         label: "3. Dự án / Sản phẩm"
-        file: "content/projects.json"
+        file: "Hani/content/projects.json"
         fields:
           - label: "Danh sách danh mục dự án"
             name: "categories"
@@ -209,7 +209,7 @@ collections:
       # =======================================================================
       - name: "posts"
         label: "4. Blog / Bài viết"
-        file: "content/posts.json"
+        file: "Hani/content/posts.json"
         fields:
           - label: "Danh mục Blog"
             name: "categories"
@@ -236,7 +236,7 @@ collections:
       # =======================================================================
       - name: "services"
         label: "5. Dịch vụ & Bảng giá"
-        file: "content/services.json"
+        file: "Hani/content/services.json"
         fields:
           - { label: "Tiêu đề mục Dịch vụ", name: "sectionTitle", widget: "string" }
           - { label: "Mô tả ngắn", name: "sectionSubtitle", widget: "text" }
