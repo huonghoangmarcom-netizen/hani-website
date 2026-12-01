@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Quản trị Website — Hoàng Thị Hường (Hani)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A8A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700' font-size='32'%3EH%3C/text%3E%3C/svg%3E" />
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <style>
+    .local-notice {
+      display: none;
+      max-width: 680px;
+      margin: 48px auto;
+      padding: 28px 32px;
+      font-family: "Google Sans", "Segoe UI", sans-serif;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      color: #0F172A;
+      line-height: 1.65;
+    }
+    .local-notice h1 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      color: #1E3A8A;
+    }
+    .local-notice code {
+      background: #EFF6FF;
+      color: #1E3A8A;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.92em;
+    }
+    .local-notice a.btn-back {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="localNotice" class="local-notice">
+    <h1>Trang quản trị Decap CMS (/admin)</h1>
+    <p>Bạn đang mở trực tiếp file trên máy tính (<code>file://</code>). Để đăng nhập và thêm/sửa/xóa bài viết, dự án, bật/tắt mục Dịch vụ trực tiếp trên trình duyệt:</p>
+    <ol>
+      <li>Đưa thư mục website này lên một kho <strong>GitHub miễn phí</strong>.</li>
+      <li>Kết nối kho GitHub đó với <strong>Netlify</strong> (miễn phí) và bật <em>Netlify Identity + Git Gateway</em> để đăng nhập ngay tại <code>tenmien.com/admin</code>.</li>
+      <li>Hoặc dùng <strong>Pages CMS</strong> tại <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a> (đã cấu hình sẵn file <code>.pages.yml</code> — chỉ cần đăng nhập bằng tài khoản GitHub miễn phí, không cần cài thêm gì).</li>
+    </ol>
+    <p>Xem hướng dẫn chi tiết từng bước trong file <code>HUONG-DAN-QUAN-TRI.md</code>.</p>
+    <a class="btn-back" href="../index.html">← Quay lại Website chính</a>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      document.getElementById("localNotice").style.display = "block";
+    } else {
+      var s = document.createElement("script");
+      s.src = "https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js";
+      document.body.appendChild(s);
+    }
+
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function (user) {
+        if (!user) {
+          window.netlifyIdentity.on("login", function () {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

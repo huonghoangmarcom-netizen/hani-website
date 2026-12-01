@@ -1,0 +1,28 @@
+{
+  "siteName": "Hani.",
+  "fullName": "Hoàng Thị Hường (Hani)",
+  "tagline": "Marketing Communication",
+  "metaTitle": "Hoàng Thị Hường (Hani) — Marketing Communication Portfolio & Blog",
+  "metaDescription": "Website cá nhân của Hoàng Thị Hường (Hani) — Marketing Team Leader & Chuyên gia Truyền thông Marketing. Chia sẻ dự án thực chiến, kiến thức MarCom, kinh nghiệm sống và kế hoạch gia tăng thu nhập.",
+  "showServices": false,
+  "enableGoogleTranslate": true,
+  "cvFile": "assets/docs/Hoang-Thi-Huong-CV.pdf",
+  "cvButtonLabel": "Tải CV (PDF)",
+  "contact": {
+    "email": "huonghoang.marcom@gmail.com",
+    "phone": "+84 39 465 1234",
+    "zaloUrl": "https://zalo.me/84394651234",
+    "location": "Cầu Giấy, Hà Nội, Việt Nam",
+    "facebook": "https://facebook.com/huongnomokolo",
+    "linkedin": "https://www.linkedin.com/in/huong-hoang-marcom/",
+    "youtube": "https://www.youtube.com/@tanpofamily"
+  },
+  "contactForm": {
+    "provider": "formsubmit",
+    "endpoint": "https://formsubmit.co/ajax/huonghoang.marcom@gmail.com",
+    "heading": "Kết nối & Hợp tác cùng Hani",
+    "subheading": "Dù bạn là nhà tuyển dụng, đối tác cần tư vấn truyền thông hay độc giả muốn trao đổi về nghề Marketing và kế hoạch phát triển cá nhân — hãy để lại lời nhắn, thông báo sẽ được gửi trực tiếp tới email của mình.",
+    "successMessage": "Cảm ơn bạn đã gửi tin nhắn! Hani đã nhận được thông báo qua email và sẽ phản hồi trong thời gian sớm nhất."
+  },
+  "footerNote": "© 2026 Hoàng Thị Hường (Hani). Thiết kế tối giản, quản trị nội dung trực tiếp qua CMS."
+}

@@ -1,0 +1,49 @@
+{
+  "sectionTitle": "Dịch vụ & Hợp tác",
+  "sectionSubtitle": "Đồng hành cùng doanh nghiệp SME, thương hiệu công nghệ và cá nhân xây dựng chiến lược truyền thông bài bản, dễ đo lường.",
+  "note": "Mục này đang được tạm ẩn theo mặc định. Bạn có thể bật hoặc tắt bất cứ lúc nào trong trang quản trị (/admin → Cài đặt chung → Hiển thị mục Dịch vụ / Bảng giá).",
+  "packages": [
+    {
+      "name": "Tư vấn Chiến lược & Marketing Plan",
+      "badge": "Phổ biến nhất",
+      "price": "Liên hệ báo giá",
+      "unit": "/ dự án",
+      "description": "Phù hợp cho doanh nghiệp SME hoặc nhãn hàng sắp ra mắt sản phẩm cần lộ trình truyền thông rõ ràng từ 3 đến 12 tháng.",
+      "features": [
+        "Nghiên cứu thị trường 3C, SWOT & chân dung khách hàng",
+        "Định vị thương hiệu, thông điệp chủ đạo & khung kênh POE",
+        "Lập kế hoạch IMC chi tiết kèm phân bổ ngân sách & KPI",
+        "Bàn giao tài liệu & buổi thuyết trình định hướng cùng đội ngũ"
+      ],
+      "ctaText": "Đặt lịch trao đổi"
+    },
+    {
+      "name": "Chuẩn hóa Hệ thống & Đào tạo Team MKT",
+      "badge": "Dành cho Doanh nghiệp",
+      "price": "Từ 8.000.000₫",
+      "unit": "/ gói",
+      "description": "Thiết lập bộ máy vận hành Marketing tinh gọn giúp chủ doanh nghiệp kiểm soát tiến độ và hiệu quả ngân sách minh bạch.",
+      "features": [
+        "Xây dựng Workspace quản trị công việc theo mô hình Kanban",
+        "Thiết kế bộ 5 biểu mẫu & Dashboard báo cáo MKT – Sales",
+        "Xây dựng khung tài liệu đào tạo nhân sự mới & thực tập sinh",
+        "Đồng hành cố vấn 30 ngày sau bàn giao"
+      ],
+      "ctaText": "Nhận tư vấn chi tiết"
+    },
+    {
+      "name": "Cố vấn Cá nhân 1:1 (Career & Freelance)",
+      "badge": "1-on-1 Mentoring",
+      "price": "500.000₫",
+      "unit": "/ buổi 60 phút",
+      "description": "Dành cho sinh viên, Junior Marketer muốn định hướng sự nghiệp, sửa CV/Portfolio hoặc lập kế hoạch xây nguồn thu nhập thứ 2.",
+      "features": [
+        "Review chi tiết CV, Portfolio & kỹ năng phỏng vấn MarCom",
+        "Định hướng lộ trình phát triển từ Chuyên viên lên Leader",
+        "Lập kế hoạch 90 ngày triển khai dự án Freelance bền vững",
+        "Gửi lại bản tóm tắt lộ trình & tài liệu tham khảo sau buổi học"
+      ],
+      "ctaText": "Đăng ký lịch hẹn"
+    }
+  ]
+}

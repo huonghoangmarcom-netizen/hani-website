@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoàng Thị Hường (Hani) — Marketing Communication</title>
+  <meta name="description" content="Website cá nhân của Hoàng Thị Hường (Hani) — Marketing Communication & Marketing Team Leader. Hồ sơ năng lực, dự án thực chiến, blog chia sẻ kiến thức và kế hoạch phát triển cá nhân." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hoàng Thị Hường (Hani) — Marketing Communication" />
+  <meta property="og:description" content="Portfolio năng lực, kinh nghiệm B2B/B2G Tech & ICT, blog MarCom, kinh nghiệm sống và kế hoạch gia tăng thu nhập." />
+  <meta property="og:image" content="assets/images/avatar.jpg" />
+
+  <!-- Google Sans Font + Plus Jakarta Sans fallback for Vietnamese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E3A8A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='700' font-size='32'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hani-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Hidden Google Translate Container -->
+  <div id="google_translate_element" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo notranslate" aria-label="Hoàng Thị Hường (Hani)">
+        <span class="brand-logo__mark">H</span>
+        <span id="headerBrandName">Hani<span class="brand-logo__dot">.</span></span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#home" class="active">Trang chủ</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#projects">Dự án</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li id="navServicesItem" hidden><a href="#services">Dịch vụ</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="langToggleBtn" class="icon-btn notranslate" title="Chuyển ngôn ngữ Việt / Anh bằng Google Dịch" aria-label="Chuyển ngôn ngữ Việt / Anh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langToggleLabel">EN</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn icon-btn--square" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a id="headerCvBtn" href="assets/docs/Hoang-Thi-Huong-CV.pdf" download class="btn btn-primary btn-sm header-cv-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Tải CV (PDF)</span>
+        </a>
+
+        <button type="button" id="mobileMenuBtn" class="icon-btn icon-btn--square mobile-menu-btn" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#home">Trang chủ</a></li>
+      <li><a href="#about">Giới thiệu &amp; Kinh nghiệm</a></li>
+      <li><a href="#projects">Dự án / Sản phẩm</a></li>
+      <li><a href="#blog">Blog &amp; Chia sẻ</a></li>
+      <li id="mobileServicesItem" hidden><a href="#services">Dịch vụ / Bảng giá</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+    </ul>
+    <a id="mobileCvBtn" href="assets/docs/Hoang-Thi-Huong-CV.pdf" download class="btn btn-primary" style="width:100%;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Tải CV (PDF)</span>
+    </a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="hero-badge__dot" aria-hidden="true"></span>
+              <span id="heroBadgeText">Sẵn sàng cho các cơ hội hợp tác &amp; dự án chiến lược</span>
+            </div>
+
+            <h1 id="heroHeadline" class="hero-title">Hoàng Thị Hường (Hani)</h1>
+            <p id="heroRole" class="hero-role">Marketing Communication</p>
+            <p id="heroBio" class="hero-bio"></p>
+
+            <div class="hero-cta">
+              <a id="heroCvBtn" href="assets/docs/Hoang-Thi-Huong-CV.pdf" download class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="heroCvLabel">Tải CV (PDF)</span>
+              </a>
+              <a href="#projects" class="btn btn-secondary">
+                <span>Xem Dự án nổi bật</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="#contact" class="btn btn-ghost">Liên hệ ngay</a>
+            </div>
+
+            <div id="heroSocials" class="hero-socials"></div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="portrait-card">
+              <div class="portrait-frame">
+                <img id="heroAvatar" src="assets/images/avatar.jpg" alt="Hoàng Thị Hường (Hani) - Marketing Communication" />
+              </div>
+              <div class="portrait-float-badge">
+                <div class="portrait-float-badge__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </div>
+                <div>
+                  <div class="portrait-float-badge__val">258% Doanh số</div>
+                  <div class="portrait-float-badge__sub">Best Sales Trainee · Team Lead</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="metricsStrip" class="metrics-strip"></div>
+
+        <div class="brands-strip">
+          <span class="brands-strip__label">Thương hiệu &amp; Đối tác đồng hành</span>
+          <div id="brandsList" class="brands-strip__list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Experience & Skills Section -->
+    <section id="about" class="section section--subtle">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Giới thiệu chi tiết</div>
+          <h2 class="section-title">Hồ sơ năng lực, Kinh nghiệm &amp; Kỹ năng</h2>
+          <p class="section-subtitle">Kết hợp nền tảng học thuật vững chắc, kinh nghiệm thực chiến đa lĩnh vực và tư duy quản trị đội ngũ dựa trên dữ liệu.</p>
+        </div>
+
+        <div class="about-intro-grid">
+          <div class="about-story">
+            <p id="aboutLead" class="about-lead"></p>
+            <div id="aboutParagraphs"></div>
+          </div>
+
+          <div class="about-side-stack">
+            <div class="info-card">
+              <h3 class="info-card__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>Học vấn &amp; Chứng chỉ</span>
+              </h3>
+              <div id="educationBlock"></div>
+              <div id="certificationsBlock" class="cert-list"></div>
+            </div>
+
+            <div class="info-card">
+              <h3 class="info-card__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <span>Giải thưởng &amp; Học bổng</span>
+              </h3>
+              <ul id="awardsList" class="clean-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Kinh nghiệm làm việc</h3>
+        <div id="experienceTimeline" class="timeline"></div>
+
+        <h3 class="subsection-title">Bộ kỹ năng chuyên môn</h3>
+        <div id="skillsGrid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects / Portfolio Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Danh mục Dự án / Sản phẩm</div>
+          <h2 class="section-title">Dự án &amp; Chiến dịch Tiêu biểu</h2>
+          <p class="section-subtitle">Các kế hoạch IMC, dự án thương hiệu B2B/B2G, sự kiện công nghệ và dự án tư vấn thực tế. Nhấn vào từng dự án để xem chi tiết quá trình triển khai và kết quả.</p>
+        </div>
+
+        <div class="toolbar">
+          <div id="projectFilters" class="filter-pills" role="tablist" aria-label="Lọc dự án theo danh mục"></div>
+        </div>
+
+        <div id="projectsGrid" class="card-grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Blog / Articles Section -->
+    <section id="blog" class="section section--subtle">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Chuyên mục Blog / Bài viết</div>
+          <h2 class="section-title">Chia sẻ Kiến thức, Kinh nghiệm sống &amp; Kế hoạch Kiếm tiền</h2>
+          <p class="section-subtitle">Góc viết lách lưu giữ những bài học thực tế về nghề MarCom, quản trị đội nhóm, phát triển bản thân và các bản kế hoạch gia tăng thu nhập có thể áp dụng ngay.</p>
+        </div>
+
+        <div class="toolbar">
+          <div id="blogFilters" class="filter-pills" role="tablist" aria-label="Lọc bài viết theo danh mục"></div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="blogSearchInput" placeholder="Tìm bài viết, chủ đề..." aria-label="Tìm kiếm bài viết" />
+          </div>
+        </div>
+
+        <div id="blogGrid" class="card-grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Services & Pricing Section (Hidden by default; toggled via /admin settings) -->
+    <section id="services" class="section" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Dịch vụ &amp; Bảng giá</div>
+          <h2 id="servicesTitle" class="section-title">Dịch vụ &amp; Hợp tác</h2>
+          <p id="servicesSubtitle" class="section-subtitle"></p>
+        </div>
+
+        <div id="pricingGrid" class="pricing-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Liên hệ trực tiếp</div>
+          <h2 id="contactHeading" class="section-title">Kết nối &amp; Hợp tác cùng Hani</h2>
+          <p id="contactSubheading" class="section-subtitle"></p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Thông tin liên hệ</h3>
+            <p>Luôn sẵn sàng lắng nghe cơ hội nghề nghiệp mới, dự án tư vấn truyền thông hoặc những cuộc trò chuyện thú vị cùng độc giả.</p>
+
+            <div id="contactInfoList" class="contact-list"></div>
+
+            <div id="contactSocials" class="contact-socials"></div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="contactForm" novalidate>
+              <!-- Honeypot anti-spam -->
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="senderName">Họ và tên *</label>
+                  <input type="text" id="senderName" name="name" required placeholder="Nguyễn Văn A" />
+                </div>
+                <div class="form-group">
+                  <label for="senderEmail">Email của bạn *</label>
+                  <input type="email" id="senderEmail" name="email" required placeholder="email@congty.com" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="senderPhone">Số điện thoại / Zalo</label>
+                  <input type="tel" id="senderPhone" name="phone" placeholder="09xx xxx xxx (không bắt buộc)" />
+                </div>
+                <div class="form-group">
+                  <label for="senderTopic">Chủ đề quan tâm</label>
+                  <select id="senderTopic" name="topic">
+                    <option value="Cơ hội tuyển dụng">Cơ hội tuyển dụng / Phỏng vấn</option>
+                    <option value="Hợp tác dự án & Tư vấn Marketing">Hợp tác dự án &amp; Tư vấn Marketing</option>
+                    <option value="Trao đổi kiến thức & Kế hoạch kiếm tiền">Trao đổi Blog &amp; Kế hoạch kiếm tiền</option>
+                    <option value="Mời chia sẻ / Sự kiện">Mời chia sẻ / MC / Sự kiện</option>
+                    <option value="Khác">Chủ đề khác</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage">Lời nhắn chi tiết *</label>
+                <textarea id="senderMessage" name="message" required placeholder="Chia sẻ mục tiêu, yêu cầu hoặc câu hỏi của bạn để Hani chuẩn bị phản hồi tốt nhất..."></textarea>
+              </div>
+
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="width:100%;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span>Gửi lời nhắn về Email của Hani</span>
+              </button>
+
+              <div id="contactFormStatus" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta" id="footerNote">© 2026 Hoàng Thị Hường (Hani).</div>
+      <div class="footer-links">
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#projects">Dự án</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Liên hệ</a>
+        <a href="admin/" class="admin-link-pill notranslate" title="Mở trang quản trị nội dung Decap CMS">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Quản trị (/admin)</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal (Case Study / Blog Reader) -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <span id="modalTypeLabel" class="modal-topbar__label">Chi tiết</span>
+        <div class="modal-topbar__actions">
+          <button type="button" id="modalShareBtn" class="icon-btn" title="Sao chép đường dẫn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Chia sẻ</span>
+          </button>
+          <button type="button" id="modalCloseBtn" class="icon-btn icon-btn--square" aria-label="Đóng cửa sổ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/markdown.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function googleTranslateElementInit() {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement(
+          {
+            pageLanguage: "vi",
+            includedLanguages: "vi,en",
+            autoDisplay: false
+          },
+          "google_translate_element"
+        );
+      }
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async defer></script>
+</body>
+</html>

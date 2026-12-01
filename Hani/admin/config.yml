@@ -1,0 +1,258 @@
+# Cấu hình Decap CMS cho Website cá nhân Hoàng Thị Hường (Hani)
+# Hoạt động trực tiếp tại đường dẫn /admin khi đưa lên Netlify (kết nối GitHub miễn phí)
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Bật local_backend nếu muốn chỉnh sửa thử ngay trên máy tính (khi chạy npx decap-server)
+local_backend: true
+
+locale: vi
+media_folder: "assets/images"
+public_folder: "assets/images"
+
+site_url: "/"
+display_url: "/"
+
+collections:
+  - name: "site_management"
+    label: "Quản trị Nội dung Website"
+    files:
+      # =======================================================================
+      # 1. CÀI ĐẶT CHUNG & CÔNG TẮC BẬT/TẮT DỊCH VỤ
+      # =======================================================================
+      - name: "settings"
+        label: "1. Cài đặt chung & Bật/Tắt Dịch vụ"
+        file: "content/settings.json"
+        fields:
+          - label: "Hiển thị mục Dịch vụ / Bảng giá"
+            name: "showServices"
+            widget: "boolean"
+            default: false
+            hint: "Bật (ON) để hiển thị mục Dịch vụ / Bảng giá lên website và thanh menu. Tắt (OFF) để tạm ẩn."
+          - label: "Bật nút chuyển Tiếng Anh (Google Dịch)"
+            name: "enableGoogleTranslate"
+            widget: "boolean"
+            default: true
+          - label: "Tên hiển thị đầy đủ"
+            name: "fullName"
+            widget: "string"
+          - label: "Tên ngắn trên Logo"
+            name: "siteName"
+            widget: "string"
+          - label: "Dòng mô tả chuyên môn"
+            name: "tagline"
+            widget: "string"
+          - label: "Tiêu đề SEO trên tab trình duyệt"
+            name: "metaTitle"
+            widget: "string"
+          - label: "Mô tả SEO website"
+            name: "metaDescription"
+            widget: "text"
+          - label: "File CV (PDF)"
+            name: "cvFile"
+            widget: "file"
+            media_folder: "/assets/docs"
+            public_folder: "assets/docs"
+            hint: "Tải lên file CV PDF mới để nút Tải CV trên web tự động cập nhật."
+          - label: "Nhãn nút tải CV"
+            name: "cvButtonLabel"
+            widget: "string"
+            default: "Tải CV (PDF)"
+          - label: "Thông tin liên hệ & Mạng xã hội"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Zalo / Điện thoại", name: "phone", widget: "string" }
+              - { label: "Link Zalo", name: "zaloUrl", widget: "string" }
+              - { label: "Địa điểm", name: "location", widget: "string" }
+              - { label: "Link Facebook", name: "facebook", widget: "string" }
+              - { label: "Link LinkedIn", name: "linkedin", widget: "string" }
+              - { label: "Link YouTube", name: "youtube", widget: "string" }
+          - label: "Cấu hình Form liên hệ"
+            name: "contactForm"
+            widget: "object"
+            fields:
+              - { label: "Nhà cung cấp (formsubmit / formspree)", name: "provider", widget: "string", default: "formsubmit" }
+              - { label: "Endpoint nhận form", name: "endpoint", widget: "string", hint: "Mặc định: https://formsubmit.co/ajax/huonghoang.marcom@gmail.com" }
+              - { label: "Tiêu đề mục Liên hệ", name: "heading", widget: "string" }
+              - { label: "Mô tả mục Liên hệ", name: "subheading", widget: "text" }
+              - { label: "Thông báo sau khi gửi thành công", name: "successMessage", widget: "text" }
+          - label: "Dòng bản quyền chân trang"
+            name: "footerNote"
+            widget: "string"
+
+      # =======================================================================
+      # 2. HỒ SƠ, KINH NGHIỆM & KỸ NĂNG
+      # =======================================================================
+      - name: "profile"
+        label: "2. Hồ sơ, Kinh nghiệm & Kỹ năng"
+        file: "content/profile.json"
+        fields:
+          - { label: "Ảnh đại diện (Avatar)", name: "avatar", widget: "image" }
+          - { label: "Ảnh bìa", name: "coverImage", widget: "image", required: false }
+          - { label: "Nhãn trạng thái đầu trang", name: "availabilityBadge", widget: "string" }
+          - { label: "Tên tiêu đề chính (Hero)", name: "heroHeadline", widget: "string" }
+          - { label: "Chức danh / Lĩnh vực", name: "heroRole", widget: "string" }
+          - { label: "Đoạn giới thiệu ngắn (3–5 câu)", name: "shortBio", widget: "text" }
+          - { label: "Câu dẫn mục Giới thiệu chi tiết", name: "aboutLead", widget: "text" }
+          - label: "Các đoạn giới thiệu chi tiết"
+            name: "aboutParagraphs"
+            widget: "list"
+            field: { label: "Đoạn văn", name: "paragraph", widget: "text" }
+          - label: "Chỉ số nổi bật (4 ô)"
+            name: "highlights"
+            widget: "list"
+            fields:
+              - { label: "Con số nổi bật", name: "value", widget: "string" }
+              - { label: "Mô tả", name: "label", widget: "string" }
+          - label: "Mục tiêu nghề nghiệp"
+            name: "careerGoals"
+            widget: "object"
+            fields:
+              - { label: "Mục tiêu ngắn hạn", name: "shortTerm", widget: "text" }
+              - { label: "Mục tiêu dài hạn", name: "longTerm", widget: "text" }
+          - label: "Kinh nghiệm làm việc"
+            name: "experiences"
+            widget: "list"
+            summary: "{{fields.role}} — {{fields.company}} ({{fields.period}})"
+            fields:
+              - { label: "Thời gian", name: "period", widget: "string" }
+              - { label: "Vị trí / Chức danh", name: "role", widget: "string" }
+              - { label: "Công ty / Tổ chức", name: "company", widget: "string" }
+              - { label: "Loại hình / Lĩnh vực", name: "type", widget: "string", required: false }
+              - { label: "Tóm tắt vai trò", name: "summary", widget: "text", required: false }
+              - label: "Thành tựu & Đầu việc chính"
+                name: "achievements"
+                widget: "list"
+                field: { label: "Gạch đầu dòng", name: "item", widget: "string" }
+          - label: "Nhóm kỹ năng"
+            name: "skillGroups"
+            widget: "list"
+            summary: "{{fields.category}}"
+            fields:
+              - { label: "Tên nhóm kỹ năng", name: "category", widget: "string" }
+              - label: "Biểu tượng"
+                name: "icon"
+                widget: "select"
+                options: ["strategy", "digital", "management"]
+                default: "strategy"
+              - label: "Danh sách kỹ năng"
+                name: "skills"
+                widget: "list"
+                field: { label: "Kỹ năng", name: "skill", widget: "string" }
+          - label: "Học vấn"
+            name: "education"
+            widget: "list"
+            fields:
+              - { label: "Trường", name: "school", widget: "string" }
+              - { label: "Chuyên ngành", name: "major", widget: "string" }
+              - { label: "Thời gian", name: "period", widget: "string" }
+              - { label: "Điểm nổi bật (GPA, Học bổng)", name: "highlight", widget: "string" }
+          - label: "Chứng chỉ"
+            name: "certifications"
+            widget: "list"
+            fields:
+              - { label: "Tên chứng chỉ", name: "name", widget: "string" }
+              - { label: "Đơn vị cấp", name: "issuer", widget: "string" }
+          - label: "Giải thưởng & Học bổng"
+            name: "awards"
+            widget: "list"
+            field: { label: "Giải thưởng", name: "award", widget: "string" }
+          - label: "Thương hiệu & Đối tác từng hợp tác"
+            name: "partnerBrands"
+            widget: "list"
+            field: { label: "Tên thương hiệu", name: "brand", widget: "string" }
+
+      # =======================================================================
+      # 3. DANH MỤC DỰ ÁN / SẢN PHẨM (THÊM, SỬA, XÓA)
+      # =======================================================================
+      - name: "projects"
+        label: "3. Dự án / Sản phẩm"
+        file: "content/projects.json"
+        fields:
+          - label: "Danh sách danh mục dự án"
+            name: "categories"
+            widget: "list"
+            field: { label: "Tên danh mục", name: "category", widget: "string" }
+          - label: "Danh sách Dự án"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.year}})"
+            fields:
+              - { label: "Mã định danh URL (không dấu, gạch ngang)", name: "id", widget: "string", hint: "Ví dụ: du-an-marketing-2026" }
+              - { label: "Tên dự án", name: "title", widget: "string" }
+              - { label: "Danh mục", name: "category", widget: "string", hint: "Khớp với danh mục phía trên để bộ lọc hoạt động chuẩn" }
+              - { label: "Năm thực hiện", name: "year", widget: "string" }
+              - { label: "Vai trò & Đơn vị", name: "role", widget: "string" }
+              - { label: "Nổi bật", name: "featured", widget: "boolean", default: true }
+              - { label: "Ảnh đại diện dự án", name: "thumbnail", widget: "image" }
+              - { label: "Tóm tắt ngắn", name: "summary", widget: "text" }
+              - label: "Các chỉ số kết quả nổi bật"
+                name: "metrics"
+                widget: "list"
+                required: false
+                field: { label: "Chỉ số", name: "metric", widget: "string" }
+              - label: "Thư viện ảnh dự án"
+                name: "gallery"
+                widget: "list"
+                required: false
+                field: { label: "Ảnh", name: "image", widget: "image" }
+              - { label: "Link tài liệu / Google Drive / Demo", name: "externalLink", widget: "string", required: false }
+              - { label: "Nhãn nút link ngoài", name: "externalLinkLabel", widget: "string", required: false, default: "Xem tài liệu dự án" }
+              - { label: "Nội dung Case Study chi tiết (Hỗ trợ Markdown & chèn ảnh)", name: "content", widget: "markdown" }
+
+      # =======================================================================
+      # 4. CHUYÊN MỤC BLOG / BÀI VIẾT (VIẾT BÀI, CHÈN ẢNH, CHÈN VIDEO)
+      # =======================================================================
+      - name: "posts"
+        label: "4. Blog / Bài viết"
+        file: "content/posts.json"
+        fields:
+          - label: "Danh mục Blog"
+            name: "categories"
+            widget: "list"
+            field: { label: "Tên chuyên mục", name: "category", widget: "string" }
+          - label: "Danh sách Bài viết"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.category}} ({{fields.date}})"
+            fields:
+              - { label: "Mã đường dẫn (slug không dấu)", name: "id", widget: "string", hint: "Ví dụ: ke-hoach-kiem-tien-2026" }
+              - { label: "Tiêu đề bài viết", name: "title", widget: "string" }
+              - { label: "Chuyên mục", name: "category", widget: "string", hint: "Ví dụ: Kế hoạch kiếm tiền, Marketing & MarCom, Kinh nghiệm sống, Quản trị & Đội nhóm" }
+              - { label: "Ngày đăng (YYYY-MM-DD)", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Thời lượng đọc", name: "readTime", widget: "string", default: "5 phút đọc" }
+              - { label: "Bài viết nổi bật", name: "featured", widget: "boolean", default: false }
+              - { label: "Ảnh bìa bài viết", name: "coverImage", widget: "image" }
+              - { label: "Link Video (YouTube / Vimeo / MP4 — tùy chọn)", name: "videoUrl", widget: "string", required: false, hint: "Dán link YouTube (vd: https://www.youtube.com/watch?v=...) để tự động hiển thị trình phát video đầu bài." }
+              - { label: "Đoạn mô tả ngắn (Excerpt)", name: "excerpt", widget: "text" }
+              - { label: "Nội dung bài viết (Chèn ảnh bằng nút Image, dán link YouTube trên 1 dòng riêng để nhúng video giữa bài)", name: "content", widget: "markdown" }
+
+      # =======================================================================
+      # 5. DỊCH VỤ & BẢNG GIÁ (TẠM ẨN — BẬT/TẮT Ở MỤC 1)
+      # =======================================================================
+      - name: "services"
+        label: "5. Dịch vụ & Bảng giá"
+        file: "content/services.json"
+        fields:
+          - { label: "Tiêu đề mục Dịch vụ", name: "sectionTitle", widget: "string" }
+          - { label: "Mô tả ngắn", name: "sectionSubtitle", widget: "text" }
+          - { label: "Ghi chú nội bộ", name: "note", widget: "string", required: false }
+          - label: "Các gói dịch vụ"
+            name: "packages"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.price}}"
+            fields:
+              - { label: "Tên gói dịch vụ", name: "name", widget: "string" }
+              - { label: "Nhãn nổi bật (badge)", name: "badge", widget: "string", required: false }
+              - { label: "Mức giá", name: "price", widget: "string" }
+              - { label: "Đơn vị tính", name: "unit", widget: "string", required: false }
+              - { label: "Mô tả gói", name: "description", widget: "text" }
+              - label: "Quyền lợi / Hạng mục bao gồm"
+                name: "features"
+                widget: "list"
+                field: { label: "Hạng mục", name: "feature", widget: "string" }
+              - { label: "Chữ trên nút bấm CTA", name: "ctaText", widget: "string", default: "Đặt lịch trao đổi" }
