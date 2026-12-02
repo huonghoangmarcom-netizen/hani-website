@@ -1,0 +1,153 @@
+# Cấu hình Pages CMS (https://app.pagescms.org)
+# Chỉ cần đưa repo lên GitHub miễn phí và đăng nhập app.pagescms.org bằng GitHub để quản trị ngay!
+
+media:
+  input: Hani/assets/images
+  output: assets/images
+
+content:
+  - name: settings
+    label: "1. Cài đặt chung & Bật/Tắt Dịch vụ"
+    type: file
+    path: Hani/content/settings.json
+    fields:
+      - name: showServices
+        label: "Hiển thị mục Dịch vụ / Bảng giá"
+        type: boolean
+        default: false
+      - name: enableGoogleTranslate
+        label: "Bật nút Google Dịch (VI/EN)"
+        type: boolean
+        default: true
+      - name: fullName
+        label: "Tên hiển thị"
+        type: string
+      - name: siteName
+        label: "Tên Logo"
+        type: string
+      - name: tagline
+        label: "Chuyên môn"
+        type: string
+      - name: metaTitle
+        label: "Tiêu đề SEO"
+        type: string
+      - name: metaDescription
+        label: "Mô tả SEO"
+        type: text
+      - name: cvFile
+        label: "Đường dẫn file CV PDF"
+        type: string
+      - name: cvButtonLabel
+        label: "Nhãn nút tải CV"
+        type: string
+      - name: contact
+        label: "Thông tin liên hệ"
+        type: object
+        fields:
+          - { name: email, label: "Email", type: string }
+          - { name: phone, label: "Zalo / SĐT", type: string }
+          - { name: zaloUrl, label: "Link Zalo", type: string }
+          - { name: location, label: "Địa điểm", type: string }
+          - { name: facebook, label: "Facebook", type: string }
+          - { name: linkedin, label: "LinkedIn", type: string }
+          - { name: youtube, label: "YouTube", type: string }
+      - name: contactForm
+        label: "Cấu hình Form liên hệ"
+        type: object
+        fields:
+          - { name: provider, label: "Provider", type: string }
+          - { name: endpoint, label: "Endpoint", type: string }
+          - { name: heading, label: "Tiêu đề", type: string }
+          - { name: subheading, label: "Mô tả", type: text }
+          - { name: successMessage, label: "Thông báo thành công", type: text }
+      - name: footerNote
+        label: "Chân trang"
+        type: string
+
+  - name: projects
+    label: "2. Danh mục Dự án / Sản phẩm"
+    type: file
+    path: Hani/content/projects.json
+    fields:
+      - name: categories
+        label: "Danh mục dự án"
+        type: string
+        list: true
+      - name: items
+        label: "Các dự án"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Mã URL (slug)", type: string }
+          - { name: title, label: "Tên dự án", type: string }
+          - { name: category, label: "Danh mục", type: string }
+          - { name: year, label: "Năm", type: string }
+          - { name: role, label: "Vai trò", type: string }
+          - { name: featured, label: "Nổi bật", type: boolean }
+          - { name: thumbnail, label: "Ảnh bìa", type: image }
+          - { name: summary, label: "Tóm tắt", type: text }
+          - { name: metrics, label: "Kết quả nổi bật", type: string, list: true }
+          - { name: gallery, label: "Thư viện ảnh", type: image, list: true }
+          - { name: externalLink, label: "Link tài liệu ngoài", type: string }
+          - { name: externalLinkLabel, label: "Nhãn nút link", type: string }
+          - { name: content, label: "Nội dung chi tiết (Markdown)", type: rich-text }
+
+  - name: posts
+    label: "3. Chuyên mục Blog / Bài viết"
+    type: file
+    path: Hani/content/posts.json
+    fields:
+      - name: categories
+        label: "Danh mục Blog"
+        type: string
+        list: true
+      - name: items
+        label: "Danh sách bài viết"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Mã URL (slug)", type: string }
+          - { name: title, label: "Tiêu đề bài viết", type: string }
+          - { name: category, label: "Chuyên mục", type: string }
+          - { name: date, label: "Ngày đăng (YYYY-MM-DD)", type: date }
+          - { name: readTime, label: "Thời lượng đọc", type: string }
+          - { name: featured, label: "Nổi bật", type: boolean }
+          - { name: coverImage, label: "Ảnh bìa", type: image }
+          - { name: videoUrl, label: "Link Video YouTube/Vimeo/MP4", type: string }
+          - { name: excerpt, label: "Tóm tắt ngắn", type: text }
+          - { name: content, label: "Nội dung bài viết", type: rich-text }
+
+  - name: services
+    label: "4. Dịch vụ & Bảng giá"
+    type: file
+    path: Hani/content/services.json
+    fields:
+      - { name: sectionTitle, label: "Tiêu đề mục", type: string }
+      - { name: sectionSubtitle, label: "Mô tả", type: text }
+      - name: packages
+        label: "Các gói dịch vụ"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Tên gói", type: string }
+          - { name: badge, label: "Nhãn nổi bật", type: string }
+          - { name: price, label: "Giá", type: string }
+          - { name: unit, label: "Đơn vị", type: string }
+          - { name: description, label: "Mô tả", type: text }
+          - { name: features, label: "Quyền lợi", type: string, list: true }
+          - { name: ctaText, label: "Chữ trên nút CTA", type: string }
+
+  - name: profile
+    label: "5. Hồ sơ, Kinh nghiệm & Kỹ năng"
+    type: file
+    path: Hani/content/profile.json
+    fields:
+      - { name: avatar, label: "Ảnh đại diện", type: image }
+      - { name: availabilityBadge, label: "Nhãn trạng thái", type: string }
+      - { name: heroHeadline, label: "Tên hiển thị", type: string }
+      - { name: heroRole, label: "Chuyên môn", type: string }
+      - { name: shortBio, label: "Giới thiệu ngắn", type: text }
+      - { name: aboutLead, label: "Câu dẫn Giới thiệu", type: text }
+      - { name: aboutParagraphs, label: "Các đoạn giới thiệu", type: text, list: true }
+      - { name: awards, label: "Giải thưởng & Học bổng", type: string, list: true }
+      - { name: partnerBrands, label: "Thương hiệu hợp tác", type: string, list: true }
