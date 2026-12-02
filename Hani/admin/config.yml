@@ -96,6 +96,12 @@ collections:
           - { label: "Nhãn trạng thái đầu trang", name: "availabilityBadge", widget: "string" }
           - { label: "Tên tiêu đề chính (Hero)", name: "heroHeadline", widget: "string" }
           - { label: "Chức danh / Lĩnh vực", name: "heroRole", widget: "string" }
+          - label: "Thẻ nổi bật trên ảnh đại diện (Tag)"
+            name: "portraitBadge"
+            widget: "object"
+            fields:
+              - { label: "Dòng tiêu đề đậm (để trống cả 2 ô nếu muốn ẩn thẻ)", name: "title", widget: "string", required: false }
+              - { label: "Dòng mô tả nhỏ bên dưới", name: "subtitle", widget: "string", required: false }
           - { label: "Đoạn giới thiệu ngắn (3–5 câu)", name: "shortBio", widget: "text" }
           - { label: "Câu dẫn mục Giới thiệu chi tiết", name: "aboutLead", widget: "text" }
           - label: "Các đoạn giới thiệu chi tiết"
