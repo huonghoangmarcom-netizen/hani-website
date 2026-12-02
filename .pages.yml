@@ -146,6 +146,12 @@ content:
       - { name: availabilityBadge, label: "Nhãn trạng thái", type: string }
       - { name: heroHeadline, label: "Tên hiển thị", type: string }
       - { name: heroRole, label: "Chuyên môn", type: string }
+      - name: portraitBadge
+        label: "Thẻ nổi bật trên ảnh đại diện (Tag)"
+        type: object
+        fields:
+          - { name: title, label: "Dòng tiêu đề đậm", type: string }
+          - { name: subtitle, label: "Dòng mô tả nhỏ", type: string }
       - { name: shortBio, label: "Giới thiệu ngắn", type: text }
       - { name: aboutLead, label: "Câu dẫn Giới thiệu", type: text }
       - { name: aboutParagraphs, label: "Các đoạn giới thiệu", type: text, list: true }
