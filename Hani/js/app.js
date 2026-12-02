@@ -15,6 +15,8 @@
     activeProjectCategory: "Tất cả",
     activeBlogCategory: "Tất cả",
     blogSearchQuery: "",
+    showAllProjects: false,
+    showAllPosts: false,
     currentLang: "vi",
     currentModalHash: ""
   };
@@ -31,6 +33,8 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     arrowRight:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+    chevronDown:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
     external:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
     play:
@@ -228,6 +232,28 @@
       avatarEl.src = normalizePath(profile.avatar);
     }
 
+    // Editable portrait tag badge
+    const badgeBox = document.getElementById("portraitBadgeBox");
+    const badgeTitleEl = document.getElementById("portraitBadgeTitle");
+    const badgeSubEl = document.getElementById("portraitBadgeSubtitle");
+    const badgeData = profile.portraitBadge || {
+      title: "258% Doanh số",
+      subtitle: "Best Sales Trainee · Team Lead"
+    };
+    if (badgeBox && badgeTitleEl && badgeSubEl) {
+      const hasTitle = Boolean(String(badgeData.title || "").trim());
+      const hasSub = Boolean(String(badgeData.subtitle || "").trim());
+      if (!hasTitle && !hasSub) {
+        badgeBox.style.display = "none";
+      } else {
+        badgeBox.style.display = "flex";
+        badgeTitleEl.textContent = badgeData.title || "";
+        badgeTitleEl.style.display = hasTitle ? "block" : "none";
+        badgeSubEl.textContent = badgeData.subtitle || "";
+        badgeSubEl.style.display = hasSub ? "block" : "none";
+      }
+    }
+
     // Hero Socials
     const c = settings.contact || {};
     const heroSocials = document.getElementById("heroSocials");
@@ -309,26 +335,54 @@
       .map((a) => "<li>" + escapeHtml(a) + "</li>")
       .join("");
 
-    // Experience Timeline
-    document.getElementById("experienceTimeline").innerHTML = (profile.experiences || [])
-      .map(
-        (exp) =>
-          '<article class="timeline-item">' +
+    // Experience Timeline (collapsed by default; click to expand details)
+    const timelineEl = document.getElementById("experienceTimeline");
+    timelineEl.innerHTML = (profile.experiences || [])
+      .map((exp, idx) => {
+        const hasDetails = Boolean(exp.summary) || (exp.achievements && exp.achievements.length > 0);
+        return (
+          '<article class="timeline-item" data-exp-index="' +
+          idx +
+          '">' +
           '<div class="timeline-head">' +
           '<h4 class="timeline-role">' + escapeHtml(exp.role) + "</h4>" +
           '<span class="timeline-period">' + escapeHtml(exp.period) + "</span>" +
           "</div>" +
+          '<div class="timeline-meta-row">' +
           '<div class="timeline-company">' +
           escapeHtml(exp.company) +
           (exp.type ? ' <span class="timeline-type">· ' + escapeHtml(exp.type) + "</span>" : "") +
           "</div>" +
-          (exp.summary ? '<p class="timeline-summary">' + escapeHtml(exp.summary) + "</p>" : "") +
-          '<ul class="clean-list">' +
-          (exp.achievements || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("") +
-          "</ul>" +
+          (hasDetails
+            ? '<button type="button" class="timeline-toggle-btn" aria-expanded="false">' +
+              "<span>Xem chi tiết</span>" +
+              ICONS.chevronDown +
+              "</button>"
+            : "") +
+          "</div>" +
+          (hasDetails
+            ? '<div class="timeline-details">' +
+              (exp.summary ? '<p class="timeline-summary">' + escapeHtml(exp.summary) + "</p>" : "") +
+              '<ul class="clean-list">' +
+              (exp.achievements || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("") +
+              "</ul>" +
+              "</div>"
+            : "") +
           "</article>"
-      )
+        );
+      })
       .join("");
+
+    timelineEl.querySelectorAll(".timeline-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".timeline-item");
+        if (!card) return;
+        const expanded = card.classList.toggle("expanded");
+        btn.setAttribute("aria-expanded", String(expanded));
+        const label = btn.querySelector("span");
+        if (label) label.textContent = expanded ? "Thu gọn" : "Xem chi tiết";
+      });
+    });
 
     // Skills
     document.getElementById("skillsGrid").innerHTML = (profile.skillGroups || [])
@@ -370,6 +424,7 @@
     container.querySelectorAll(".filter-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeProjectCategory = btn.getAttribute("data-category");
+        state.showAllProjects = false;
         renderProjectFilters();
         renderProjectsGrid();
       });
@@ -378,18 +433,26 @@
 
   function renderProjectsGrid() {
     const items = (state.projects && state.projects.items) || [];
-    const filtered =
+    const filtered = (
       state.activeProjectCategory === "Tất cả"
         ? items
-        : items.filter((p) => p.category === state.activeProjectCategory);
+        : items.filter((p) => p.category === state.activeProjectCategory)
+    )
+      .slice()
+      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 
     const grid = document.getElementById("projectsGrid");
+    const moreWrap = document.getElementById("projectsMoreWrap");
     if (!filtered.length) {
       grid.innerHTML = '<div class="empty-state">Chưa có dự án nào trong danh mục này.</div>';
+      if (moreWrap) moreWrap.innerHTML = "";
       return;
     }
 
-    grid.innerHTML = filtered
+    const limit = 4;
+    const visible = state.showAllProjects ? filtered : filtered.slice(0, limit);
+
+    grid.innerHTML = visible
       .map(
         (p) =>
           '<article class="content-card" data-project-id="' +
@@ -419,6 +482,28 @@
           "</article>"
       )
       .join("");
+
+    if (moreWrap) {
+      if (filtered.length > limit) {
+        const remaining = filtered.length - limit;
+        moreWrap.innerHTML =
+          '<button type="button" id="projectsMoreBtn" class="btn btn-secondary">' +
+          "<span>" +
+          (state.showAllProjects ? "Thu gọn danh sách dự án" : "Xem thêm dự án (+" + remaining + ")") +
+          "</span>" +
+          ICONS.chevronDown +
+          "</button>";
+        const btn = document.getElementById("projectsMoreBtn");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            state.showAllProjects = !state.showAllProjects;
+            renderProjectsGrid();
+          });
+        }
+      } else {
+        moreWrap.innerHTML = "";
+      }
+    }
 
     grid.querySelectorAll("[data-project-id]").forEach((card) => {
       const open = () => openProjectModal(card.getAttribute("data-project-id"));
@@ -455,6 +540,7 @@
     container.querySelectorAll(".filter-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeBlogCategory = btn.getAttribute("data-category");
+        state.showAllPosts = false;
         renderBlogFilters();
         renderBlogGrid();
       });
@@ -463,6 +549,8 @@
 
   function renderBlogGrid() {
     const items = ((state.posts && state.posts.items) || []).slice().sort((a, b) => {
+      const featDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+      if (featDiff !== 0) return featDiff;
       return String(b.date || "").localeCompare(String(a.date || ""));
     });
 
@@ -476,12 +564,18 @@
     });
 
     const grid = document.getElementById("blogGrid");
+    const moreWrap = document.getElementById("blogMoreWrap");
     if (!filtered.length) {
       grid.innerHTML = '<div class="empty-state">Không tìm thấy bài viết phù hợp. Thử từ khóa khác nhé!</div>';
+      if (moreWrap) moreWrap.innerHTML = "";
       return;
     }
 
-    grid.innerHTML = filtered
+    const limit = 4;
+    const isSearching = Boolean(query);
+    const visible = isSearching || state.showAllPosts ? filtered : filtered.slice(0, limit);
+
+    grid.innerHTML = visible
       .map(
         (post) =>
           '<article class="content-card" data-post-id="' +
@@ -509,6 +603,28 @@
           "</article>"
       )
       .join("");
+
+    if (moreWrap) {
+      if (!isSearching && filtered.length > limit) {
+        const remaining = filtered.length - limit;
+        moreWrap.innerHTML =
+          '<button type="button" id="blogMoreBtn" class="btn btn-secondary">' +
+          "<span>" +
+          (state.showAllPosts ? "Thu gọn danh sách bài viết" : "Xem thêm bài viết (+" + remaining + ")") +
+          "</span>" +
+          ICONS.chevronDown +
+          "</button>";
+        const btn = document.getElementById("blogMoreBtn");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            state.showAllPosts = !state.showAllPosts;
+            renderBlogGrid();
+          });
+        }
+      } else {
+        moreWrap.innerHTML = "";
+      }
+    }
 
     grid.querySelectorAll("[data-post-id]").forEach((card) => {
       const open = () => openPostModal(card.getAttribute("data-post-id"));
