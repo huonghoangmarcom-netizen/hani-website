@@ -64,17 +64,44 @@
     return "";
   }
 
+  function parseImageTarget(rawTarget) {
+    let target = String(rawTarget || "")
+      .trim()
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">");
+    let title = "";
+
+    const titleMatch = target.match(/^(.*?)\s+(?:"([^"]*)"|'([^']*)')\s*$/);
+    if (titleMatch) {
+      target = titleMatch[1].trim();
+      title = (titleMatch[2] !== undefined ? titleMatch[2] : titleMatch[3]) || "";
+    }
+
+    if (target.startsWith("<") && target.endsWith(">")) {
+      target = target.slice(1, -1).trim();
+    }
+
+    // Normalize leading slash on assets/ so relative & root paths both work
+    target = target.replace(/^\/+(assets\/)/i, "$1");
+
+    return { src: target, title: title };
+  }
+
   function renderInline(text) {
     let html = escapeHtml(text);
 
     // Inline code
     html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
 
-    // Images: ![alt](src)
-    html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function (_, alt, src) {
-      const safe = sanitizeUrl(src);
+    // Images: ![alt](src "optional title")
+    html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, function (_, alt, rawTarget) {
+      const parsed = parseImageTarget(rawTarget);
+      const safe = sanitizeUrl(parsed.src);
       if (!safe) return "";
-      return '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(alt) + '" loading="lazy" />';
+      const titleAttr = parsed.title ? ' title="' + escapeHtml(parsed.title) + '"' : "";
+      return '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(alt) + '"' + titleAttr + ' loading="lazy" />';
     });
 
     // Links: [label](url)
@@ -185,14 +212,17 @@
       const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
       if (imgMatch) {
         closeLists();
-        const safe = sanitizeUrl(imgMatch[2]);
+        const parsed = parseImageTarget(imgMatch[2]);
+        const safe = sanitizeUrl(parsed.src);
         if (safe) {
+          const caption = parsed.title || imgMatch[1];
+          const titleAttr = parsed.title ? ' title="' + escapeHtml(parsed.title) + '"' : "";
           out.push(
             '<figure style="margin:20px 0;text-align:center;">' +
-              '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(imgMatch[1]) + '" loading="lazy" />' +
-              (imgMatch[1]
+              '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(imgMatch[1]) + '"' + titleAttr + ' loading="lazy" />' +
+              (caption
                 ? '<figcaption style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;">' +
-                  escapeHtml(imgMatch[1]) +
+                  escapeHtml(caption) +
                   "</figcaption>"
                 : "") +
             "</figure>"
