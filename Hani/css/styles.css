@@ -954,7 +954,57 @@ button, input, textarea, select {
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 0;
+}
+
+.timeline-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.timeline-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.timeline-toggle-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.timeline-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--transition);
+}
+
+.timeline-item.expanded .timeline-toggle-btn svg {
+  transform: rotate(180deg);
+}
+
+.timeline-details {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.timeline-item.expanded .timeline-details {
+  display: block;
 }
 
 .timeline-type {
@@ -966,6 +1016,16 @@ button, input, textarea, select {
   margin: 0 0 12px;
   color: var(--text-secondary);
   font-size: 0.95rem;
+}
+
+.section-more-wrap {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.section-more-wrap:empty {
+  display: none;
 }
 
 /* Skills Grid */
