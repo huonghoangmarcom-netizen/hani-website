@@ -1,14 +1,17 @@
 {
   "avatar": "assets/images/avatar.jpg",
-  "coverImage": "assets/images/vdi-top10-ict.jpg",
   "availabilityBadge": "Sẵn sàng cho các cơ hội hợp tác & dự án chiến lược",
   "heroHeadline": "Hoàng Thị Hường (Hani)",
   "heroRole": "Marketing Communication",
-  "shortBio": "Là Marketing Team Leader tốt nghiệp chuyên ngành Truyền thông Marketing tại Đại học Kinh tế Quốc dân (GPA 3.7/4.0), mình có hơn 5 năm kinh nghiệm thực chiến từ B2B/B2G Công nghệ (VDI), Phân phối ICT (Digiworld — đạt 258% chỉ tiêu doanh số) đến Giáo dục (VTC Academy). Mình yêu thích việc kết hợp tư duy chiến lược bài bản, hệ thống dữ liệu minh bạch và nghệ thuật kể chuyện thương hiệu để tạo ra giá trị đo lường được. Mình mong muốn được chia sẻ ý tưởng về những dự án mình tâm đắc, bài học kinh nghiệm của bản thân & những góc nhìn về nghề Marketing và ứng dụng vào trong cuộc sống.",
+  "portraitBadge": {
+    "title": "6+ năm kinh nghiệm",
+    "subtitle": "Marketing Communication"
+  },
+  "shortBio": "Là Marketing Team Leader tốt nghiệp chuyên ngành Truyền thông Marketing tại Đại học Kinh tế Quốc dân (GPA 3.7/4.0), mình có hơn 6 năm kinh nghiệm thực chiến từ B2B/B2G Công nghệ (VDI), Phân phối ICT (Digiworld — đạt 258% chỉ tiêu doanh số) đến Giáo dục (VTC Academy). Mình yêu thích việc kết hợp tư duy chiến lược bài bản, hệ thống dữ liệu minh bạch và nghệ thuật kể chuyện thương hiệu để tạo ra giá trị đo lường được. Mình mong muốn được chia sẻ ý tưởng về những dự án mình tâm đắc, bài học kinh nghiệm của bản thân, những góc nhìn về nghề Marketing và ứng dụng vào trong cuộc sống.",
   "aboutLead": "Xây dựng thương hiệu đáng tin cậy bằng tư duy chiến lược, hệ thống vận hành rõ ràng và câu chuyện chạm đúng người nghe.",
   "aboutParagraphs": [
-    "Bắt đầu hành trình từ khoa Marketing — Đại học Kinh tế Quốc dân với 5/8 kỳ học bổng cùng các giải thưởng học bổng từ Tập đoàn Vingroup và Tập đoàn Hòa Phát, mình sớm rèn luyện tư duy lập kế hoạch truyền thông tích hợp (IMC) gắn chặt với mục tiêu kinh doanh.",
-    "Trải qua các vai trò từ Content Marketing, Direct Marketing, Account Manager đến Marketing Team Leader dẫn dắt đội ngũ 5 thành viên tại VDI, mình hiểu sâu sắc điểm giao nhau giữa Marketing và Sales — từ xây dựng thương hiệu B2B/B2G, triển khai Digital & sự kiện cùng các hãng công nghệ lớn (Dell, AMD, Acer, Intel, Seagate, Philips, Anker) đến truyền thông nội bộ nuôi dưỡng văn hóa doanh nghiệp.",
+    "Bắt đầu hành trình từ khoa Marketing - Đại học Kinh tế Quốc dân với 5/8 kỳ học bổng cùng các giải thưởng học bổng từ Tập đoàn Vingroup và Tập đoàn Hòa Phát, mình sớm rèn luyện tư duy lập kế hoạch truyền thông tích hợp (IMC) gắn chặt với mục tiêu kinh doanh.",
+    "Trải qua các vai trò từ Content Marketing, Direct Marketing, Account Manager đến Marketing Team Leader dẫn dắt đội ngũ 5 thành viên tại VDI, mình hiểu sâu sắc điểm giao nhau giữa Marketing và Sales - từ xây dựng thương hiệu B2B/B2G, triển khai Digital & sự kiện cùng các hãng công nghệ lớn (Dell, AMD, Acer, Intel, Seagate, Philips, Anker) đến truyền thông nội bộ nuôi dưỡng văn hóa doanh nghiệp.",
     "Bên cạnh công việc chuyên môn, Hani xây dựng website này như một cuốn nhật ký tri thức mở: nơi nhà tuyển dụng và đối tác có thể nhìn thấy rõ năng lực thực thi, còn độc giả trẻ tìm thấy những bài học sự nghiệp chân thật, trải nghiệm sống tích cực và các bản kế hoạch gia tăng thu nhập có thể áp dụng ngay."
   ],
   "highlights": [
@@ -29,10 +32,6 @@
       "label": "Quy mô team Marketing trực tiếp dẫn dắt"
     }
   ],
-  "careerGoals": {
-    "shortTerm": "Phát triển chuyên sâu năng lực Branding & Performance trong Digital Marketing, triển khai hiệu quả các chiến dịch tổng thể dựa trên dữ liệu, đồng thời mở rộng các nguồn thu nhập bền vững và mạng lưới đối tác chất lượng.",
-    "longTerm": "Trở thành Marketing Manager dẫn dắt chiến lược thương hiệu toàn diện, kết nối chặt chẽ giữa Digital Marketing, Trade Marketing và mục tiêu tăng trưởng doanh thu bền vững cho doanh nghiệp."
-  },
   "experiences": [
     {
       "period": "06/2023 — Hiện tại",
@@ -151,7 +150,7 @@
       "school": "Đại học Kinh tế Quốc dân (NEU)",
       "major": "Cử nhân Truyền thông Marketing",
       "period": "2016 — 2020",
-      "highlight": "GPA: 3.71 / 4.0 · Học bổng khuyến khích học tập 5/8 kỳ"
+      "highlight": "GPA: 3.7 / 4.0 · Học bổng khuyến khích học tập 5/8 kỳ"
     }
   ],
   "certifications": [
