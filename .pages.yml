@@ -19,6 +19,21 @@ content:
         label: "Bật nút Google Dịch (VI/EN)"
         type: boolean
         default: true
+      - name: sections
+        label: "Tiêu đề các mục trên trang chủ"
+        type: object
+        fields:
+          - { name: aboutEyebrow, label: "Nhãn nhỏ mục Giới thiệu", type: string }
+          - { name: aboutTitle, label: "Tiêu đề lớn mục Giới thiệu", type: string }
+          - { name: aboutSubtitle, label: "Mô tả dưới mục Giới thiệu", type: text }
+          - { name: expSectionTitle, label: "Tiêu đề mục Kinh nghiệm làm việc", type: string }
+          - { name: skillsSectionTitle, label: "Tiêu đề mục Bộ kỹ năng chuyên môn", type: string }
+          - { name: projectsEyebrow, label: "Nhãn nhỏ mục Dự án", type: string }
+          - { name: projectsTitle, label: "Tiêu đề lớn mục Dự án", type: string }
+          - { name: projectsSubtitle, label: "Mô tả dưới mục Dự án", type: text }
+          - { name: blogEyebrow, label: "Nhãn nhỏ mục Blog", type: string }
+          - { name: blogTitle, label: "Tiêu đề lớn mục Blog", type: string }
+          - { name: blogSubtitle, label: "Mô tả dưới mục Blog", type: text }
       - name: fullName
         label: "Tên hiển thị"
         type: string
@@ -147,13 +162,59 @@ content:
       - { name: heroHeadline, label: "Tên hiển thị", type: string }
       - { name: heroRole, label: "Chuyên môn", type: string }
       - name: portraitBadge
-        label: "Thẻ nổi bật trên ảnh đại diện (Tag)"
+        label: "Thẻ nổi bật trên ảnh đại diện (258% Doanh số...)"
         type: object
         fields:
-          - { name: title, label: "Dòng tiêu đề đậm", type: string }
-          - { name: subtitle, label: "Dòng mô tả nhỏ", type: string }
+          - { name: title, label: "Dòng tiêu đề đậm (để trống cả 2 ô nếu muốn ẩn thẻ)", type: string }
+          - { name: subtitle, label: "Dòng mô tả nhỏ bên dưới", type: string }
       - { name: shortBio, label: "Giới thiệu ngắn", type: text }
       - { name: aboutLead, label: "Câu dẫn Giới thiệu", type: text }
       - { name: aboutParagraphs, label: "Các đoạn giới thiệu", type: text, list: true }
+      - name: highlights
+        label: "4 ô chỉ số nổi bật đầu trang"
+        type: object
+        list: true
+        fields:
+          - { name: value, label: "Con số nổi bật", type: string }
+          - { name: label, label: "Mô tả", type: string }
+      - name: experiences
+        label: "Kinh nghiệm làm việc"
+        type: object
+        list: true
+        fields:
+          - { name: period, label: "Thời gian", type: string }
+          - { name: role, label: "Vị trí / Chức danh", type: string }
+          - { name: company, label: "Công ty / Tổ chức", type: string }
+          - { name: type, label: "Loại hình / Lĩnh vực", type: string }
+          - { name: summary, label: "Tóm tắt vai trò", type: text }
+          - { name: achievements, label: "Thành tựu & Đầu việc chính", type: string, list: true }
+      - name: skillGroups
+        label: "Bộ kỹ năng chuyên môn (3 cột)"
+        type: object
+        list: true
+        fields:
+          - { name: category, label: "Tên nhóm kỹ năng", type: string }
+          - name: icon
+            label: "Biểu tượng"
+            type: select
+            options:
+              values: ["strategy", "digital", "management"]
+          - { name: skills, label: "Danh sách kỹ năng bên trong", type: string, list: true }
+      - name: education
+        label: "Học vấn"
+        type: object
+        list: true
+        fields:
+          - { name: school, label: "Trường", type: string }
+          - { name: major, label: "Chuyên ngành", type: string }
+          - { name: period, label: "Thời gian", type: string }
+          - { name: highlight, label: "Điểm nổi bật (GPA, Học bổng)", type: string }
+      - name: certifications
+        label: "Chứng chỉ"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Tên chứng chỉ", type: string }
+          - { name: issuer, label: "Đơn vị cấp", type: string }
       - { name: awards, label: "Giải thưởng & Học bổng", type: string, list: true }
       - { name: partnerBrands, label: "Thương hiệu hợp tác", type: string, list: true }
