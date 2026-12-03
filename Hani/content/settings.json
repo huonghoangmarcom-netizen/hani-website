@@ -1,18 +1,31 @@
 {
-  "showServices": false,
-  "enableGoogleTranslate": true,
-  "fullName": "Hoàng Thị Hường (Hani)",
   "siteName": "Hani.",
+  "fullName": "Hoàng Thị Hường (Hani)",
   "tagline": "Marketing Communication",
   "metaTitle": "Hoàng Thị Hường (Hani) — Marketing Communication Portfolio & Blog",
   "metaDescription": "Website cá nhân của Hoàng Thị Hường (Hani) — Marketing Team Leader & Chuyên gia Truyền thông Marketing. Chia sẻ dự án thực chiến, kiến thức MarCom, kinh nghiệm sống và kế hoạch gia tăng thu nhập.",
+  "showServices": false,
+  "enableGoogleTranslate": true,
+  "sections": {
+    "aboutEyebrow": "Giới thiệu chi tiết",
+    "aboutTitle": "Hồ sơ năng lực, Kinh nghiệm & Kỹ năng",
+    "aboutSubtitle": "Kết hợp nền tảng học thuật vững chắc, kinh nghiệm thực chiến đa lĩnh vực và tư duy quản trị đội ngũ dựa trên dữ liệu.",
+    "expSectionTitle": "Kinh nghiệm làm việc",
+    "skillsSectionTitle": "Bộ kỹ năng chuyên môn",
+    "projectsEyebrow": "Danh mục Dự án / Sản phẩm",
+    "projectsTitle": "Dự án & Chiến dịch Tiêu biểu",
+    "projectsSubtitle": "Các kế hoạch IMC, dự án thương hiệu B2B/B2G, sự kiện công nghệ và dự án tư vấn thực tế. Nhấn vào từng dự án để xem chi tiết quá trình triển khai và kết quả.",
+    "blogEyebrow": "Chuyên mục Blog / Bài viết",
+    "blogTitle": "Chia sẻ Kiến thức, Kinh nghiệm sống & Kế hoạch Kiếm tiền",
+    "blogSubtitle": "Góc viết lách lưu giữ những bài học thực tế về nghề MarCom, quản trị đội nhóm, phát triển bản thân và các bản kế hoạch gia tăng thu nhập có thể áp dụng ngay."
+  },
   "cvFile": "assets/docs/Hoang-Thi-Huong-CV.pdf",
   "cvButtonLabel": "Tải CV (PDF)",
   "contact": {
     "email": "huonghoang.marcom@gmail.com",
     "phone": "+84 39 465 1234",
     "zaloUrl": "https://zalo.me/84394651234",
-    "location": "Hà Nội, Việt Nam",
+    "location": "Cầu Giấy, Hà Nội, Việt Nam",
     "facebook": "https://facebook.com/huongnomokolo",
     "linkedin": "https://www.linkedin.com/in/huong-hoang-marcom/",
     "youtube": "https://www.youtube.com/@tanpofamily"
@@ -21,8 +34,8 @@
     "provider": "formsubmit",
     "endpoint": "https://formsubmit.co/ajax/huonghoang.marcom@gmail.com",
     "heading": "Kết nối & Hợp tác cùng Hani",
-    "subheading": "Bạn là nhà tuyển dụng, đối tác cần tư vấn truyền thông hay độc giả muốn trao đổi về nghề Marketing và kế hoạch phát triển cá nhân — hãy để lại lời nhắn, thông báo sẽ được gửi trực tiếp tới email của mình.",
+    "subheading": "Dù bạn là nhà tuyển dụng, đối tác cần tư vấn truyền thông hay độc giả muốn trao đổi về nghề Marketing và kế hoạch phát triển cá nhân — hãy để lại lời nhắn, thông báo sẽ được gửi trực tiếp tới email của mình.",
     "successMessage": "Cảm ơn bạn đã gửi tin nhắn! Hani đã nhận được thông báo qua email và sẽ phản hồi trong thời gian sớm nhất."
   },
-  "footerNote": "© 2026 Hoàng Thị Hường (Hani). "
+  "footerNote": "© 2026 Hoàng Thị Hường (Hani). Thiết kế tối giản, quản trị nội dung trực tiếp qua CMS."
 }
