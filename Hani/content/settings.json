@@ -1,9 +1,4 @@
 {
-  "siteName": "Hani.",
-  "fullName": "Hoàng Thị Hường (Hani)",
-  "tagline": "Marketing Communication",
-  "metaTitle": "Hoàng Thị Hường (Hani) — Marketing Communication Portfolio & Blog",
-  "metaDescription": "Website cá nhân của Hoàng Thị Hường (Hani) — Marketing Team Leader & Chuyên gia Truyền thông Marketing. Chia sẻ dự án thực chiến, kiến thức MarCom, kinh nghiệm sống và kế hoạch gia tăng thu nhập.",
   "showServices": false,
   "enableGoogleTranslate": true,
   "sections": {
@@ -16,9 +11,14 @@
     "projectsTitle": "Dự án & Chiến dịch Tiêu biểu",
     "projectsSubtitle": "Các kế hoạch IMC, dự án thương hiệu B2B/B2G, sự kiện công nghệ và dự án tư vấn thực tế. Nhấn vào từng dự án để xem chi tiết quá trình triển khai và kết quả.",
     "blogEyebrow": "Chuyên mục Blog / Bài viết",
-    "blogTitle": "Chia sẻ Kiến thức, Kinh nghiệm sống & Kế hoạch Kiếm tiền",
-    "blogSubtitle": "Góc viết lách lưu giữ những bài học thực tế về nghề MarCom, quản trị đội nhóm, phát triển bản thân và các bản kế hoạch gia tăng thu nhập có thể áp dụng ngay."
+    "blogTitle": "Chia sẻ Kiến thức, Trải nghiệm sống & Cách tạo ra thu nhập",
+    "blogSubtitle": "Góc viết lách lưu giữ những bài học thực tế về nghề MarCom, quản trị đội nhóm, phát triển bản thân, trải nghiệm thực tế và các bản kế hoạch gia tăng thu nhập."
   },
+  "fullName": "Hoàng Thị Hường (Hani)",
+  "siteName": "Hani.",
+  "tagline": "Marketing Communication",
+  "metaTitle": "Hoàng Thị Hường (Hani) — Marketing Communication Portfolio & Blog",
+  "metaDescription": "Website cá nhân của Hoàng Thị Hường (Hani) — Marketing Team Leader & Chuyên gia Truyền thông Marketing. Chia sẻ dự án thực chiến, kiến thức MarCom, kinh nghiệm sống và kế hoạch gia tăng thu nhập.",
   "cvFile": "assets/docs/Hoang-Thi-Huong-CV.pdf",
   "cvButtonLabel": "Tải CV (PDF)",
   "contact": {
@@ -37,5 +37,5 @@
     "subheading": "Dù bạn là nhà tuyển dụng, đối tác cần tư vấn truyền thông hay độc giả muốn trao đổi về nghề Marketing và kế hoạch phát triển cá nhân — hãy để lại lời nhắn, thông báo sẽ được gửi trực tiếp tới email của mình.",
     "successMessage": "Cảm ơn bạn đã gửi tin nhắn! Hani đã nhận được thông báo qua email và sẽ phản hồi trong thời gian sớm nhất."
   },
-  "footerNote": "© 2026 Hoàng Thị Hường (Hani). Thiết kế tối giản, quản trị nội dung trực tiếp qua CMS."
+  "footerNote": "© 2026 Hoàng Thị Hường (Hani)."
 }
