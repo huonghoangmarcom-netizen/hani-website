@@ -35,6 +35,21 @@ collections:
             name: "enableGoogleTranslate"
             widget: "boolean"
             default: true
+          - label: "Tiêu đề các mục trên trang chủ"
+            name: "sections"
+            widget: "object"
+            fields:
+              - { label: "Nhãn nhỏ mục Giới thiệu", name: "aboutEyebrow", widget: "string" }
+              - { label: "Tiêu đề lớn mục Giới thiệu", name: "aboutTitle", widget: "string" }
+              - { label: "Mô tả dưới mục Giới thiệu", name: "aboutSubtitle", widget: "text" }
+              - { label: "Tiêu đề mục Kinh nghiệm làm việc", name: "expSectionTitle", widget: "string" }
+              - { label: "Tiêu đề mục Bộ kỹ năng chuyên môn", name: "skillsSectionTitle", widget: "string" }
+              - { label: "Nhãn nhỏ mục Dự án", name: "projectsEyebrow", widget: "string" }
+              - { label: "Tiêu đề lớn mục Dự án", name: "projectsTitle", widget: "string" }
+              - { label: "Mô tả dưới mục Dự án", name: "projectsSubtitle", widget: "text" }
+              - { label: "Nhãn nhỏ mục Blog", name: "blogEyebrow", widget: "string" }
+              - { label: "Tiêu đề lớn mục Blog", name: "blogTitle", widget: "string" }
+              - { label: "Mô tả dưới mục Blog", name: "blogSubtitle", widget: "text" }
           - label: "Tên hiển thị đầy đủ"
             name: "fullName"
             widget: "string"
